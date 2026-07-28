@@ -1,0 +1,216 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050810;
+}
+
+.loader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74, 144, 217, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 144, 217, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.loader-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  width: min(480px, 90vw);
+}
+
+.loader-pokeball {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.pokeball {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  animation: pokeballShake 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(74, 144, 217, 0.5));
+}
+
+.pokeball-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+  border-radius: 40px 40px 0 0;
+}
+
+.pokeball-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: white;
+  border-radius: 0 0 40px 40px;
+}
+
+.pokeball-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #1a1a2e;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.pokeball-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: white;
+  border: 3px solid #1a1a2e;
+  border-radius: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokeball-inner {
+  width: 10px;
+  height: 10px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  animation: pokeballPulse 0.8s ease-in-out infinite;
+}
+
+.loader-pokeball-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 144, 217, 0.3), transparent 70%);
+  animation: spin-slow 4s linear infinite;
+}
+
+@keyframes pokeballShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes pokeballPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.5; }
+}
+
+.loader-terminal {
+  width: 100%;
+  background: rgba(12, 20, 38, 0.8);
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.loader-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.625rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #eab308; }
+.dot.green { background: #22c55e; }
+
+.loader-terminal-title {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.loader-terminal-body {
+  padding: 1rem;
+  min-height: 140px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.loader-line {
+  color: var(--wob-neon);
+  margin-bottom: 0.375rem;
+}
+
+.loader-prompt {
+  color: var(--wob-pink);
+  margin-right: 0.5rem;
+}
+
+.loader-cursor {
+  animation: blink 0.8s step-end infinite;
+  color: var(--wob-blue-bright);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.loader-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loader-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--wob-blue), var(--wob-neon));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--wob-glow);
+}
+
+.loader-progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  min-width: 36px;
+}
+
+.loader-dex {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
