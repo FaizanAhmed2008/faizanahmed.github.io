@@ -7,18 +7,26 @@ import {
   Cpu, 
   Smartphone, 
   Terminal, 
-  Heart,
+  Flame, 
+  Gamepad2, 
+  Sparkles, 
+  BookOpen,
   HardDrive
 } from 'lucide-react';
-import { hobbiesData } from '../data/portfolioData';
+import { hobbiesList } from '../data/portfolioData';
 
-const iconMap = {
-  Server: Server,
-  Shield: Shield,
-  GitBranch: GitBranch,
-  Cpu: Cpu,
-  Smartphone: Smartphone,
-  Terminal: Terminal
+const hobbyIconMap = {
+  "Linux": Server,
+  "Self Hosting": HardDrive,
+  "Cyber Security": Shield,
+  "Open Source": GitBranch,
+  "Automation": Terminal,
+  "Hardware Troubleshooting": Cpu,
+  "Android Modding": Smartphone,
+  "Cooking": Flame,
+  "Gaming": Gamepad2,
+  "Pokémon": Sparkles,
+  "Learning New Technologies": BookOpen
 };
 
 export default function Hobbies() {
@@ -29,40 +37,33 @@ export default function Hobbies() {
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-            Personal Engineering & Passion Projects
+            Personal Interests & Pursuits
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Hobbies & Tech Pursuits
+            Hobbies & Interests
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-2xl">
-            My passion for technology extends far beyond working hours into homelab exploration, security research, and open-source software.
+            Passions that keep me curious, creative, and continuously learning both inside and outside of tech.
           </p>
         </div>
 
-        {/* Hobbies Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {hobbiesData.map((hobby, idx) => {
-            const Icon = iconMap[hobby.icon] || HardDrive;
+        {/* Hobbies Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {hobbiesList.map((hobby, idx) => {
+            const Icon = hobbyIconMap[hobby] || Sparkles;
             return (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between"
+                transition={{ duration: 0.3, delay: idx * 0.03 }}
+                className="glass-card glass-card-hover rounded-2xl p-4 flex flex-col items-center justify-center text-center border border-white/10"
               >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <h3 className="text-base font-bold text-white tracking-tight mb-2">
-                    {hobby.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {hobby.description}
-                  </p>
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-3">
+                  <Icon className="w-5 h-5" />
                 </div>
+                <span className="text-xs font-bold text-white tracking-tight">{hobby}</span>
               </motion.div>
             );
           })}

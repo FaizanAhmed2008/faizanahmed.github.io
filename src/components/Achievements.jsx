@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, CheckCircle2, ShieldCheck, BookOpen } from 'lucide-react';
-import { achievementsData } from '../data/portfolioData';
+import { Award, BookOpen, Terminal, Code, Cpu, ShieldCheck } from 'lucide-react';
+import { achievementsTrajectory } from '../data/portfolioData';
 
 export default function Achievements() {
   return (
@@ -11,43 +11,35 @@ export default function Achievements() {
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-            Professional Milestones
+            Technical Growth & Milestones
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Certifications & Achievements
+            Continuous Learning & Achievements
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-2xl">
-            Continuous technical development, accredited cloud certifications, and industry recognitions.
+            A dedicated journey of technical growth, daily hands-on practice, open-source repository maintenance, and active technical event participation.
           </p>
         </div>
 
-        {/* Achievements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {achievementsData.map((item, idx) => (
+        {/* Trajectory Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {achievementsTrajectory.map((item, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex items-start gap-4"
+              transition={{ duration: 0.3, delay: idx * 0.05 }}
+              className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between border border-white/10"
             >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600/20 to-indigo-600/20 border border-blue-500/30 flex items-center justify-center shrink-0">
-                <Award className="w-6 h-6 text-blue-400" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-blue-400 font-bold bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
-                    {item.year}
-                  </span>
-                  <span className="text-xs text-slate-400 font-medium">
-                    {item.issuer}
-                  </span>
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4">
+                  <BookOpen className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white tracking-tight pt-1">
+                <h3 className="text-base font-bold text-white tracking-tight mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   {item.description}
                 </p>
               </div>

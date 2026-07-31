@@ -2,18 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, 
-  Command, 
   ArrowRight, 
-  X, 
   Sparkles, 
   FileText, 
   Mail, 
   FolderGit2, 
-  Server, 
-  ShieldCheck, 
-  User 
+  Server
 } from 'lucide-react';
-import { projectsData, servicesData, skillCategories } from '../data/portfolioData';
+import { showcaseProjects, servicesOffered, skillsData } from '../data/portfolioData';
 
 export default function CommandPalette({ isOpen, onClose, onOpenHireModal, onOpenResumeModal }) {
   const [query, setQuery] = useState('');
@@ -23,9 +19,6 @@ export default function CommandPalette({ isOpen, onClose, onOpenHireModal, onOpe
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
-        else {
-          // Open trigger handled in parent
-        }
       }
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -40,21 +33,21 @@ export default function CommandPalette({ isOpen, onClose, onOpenHireModal, onOpe
   const quickActions = [
     { title: 'Hire Faizan (Scope Project)', icon: Sparkles, action: () => { onClose(); onOpenHireModal(); } },
     { title: 'View / Download Executive Resume', icon: FileText, action: () => { onClose(); onOpenResumeModal(); } },
-    { title: 'Jump to Featured Projects', icon: FolderGit2, action: () => { onClose(); window.location.hash = '#projects'; } },
-    { title: 'Jump to Freelance Services', icon: Server, action: () => { onClose(); window.location.hash = '#services'; } },
+    { title: 'Jump to Showcase Projects', icon: FolderGit2, action: () => { onClose(); window.location.hash = '#projects'; } },
+    { title: 'Jump to Engineering Services', icon: Server, action: () => { onClose(); window.location.hash = '#services'; } },
     { title: 'Direct Email Inquiry', icon: Mail, action: () => { onClose(); window.location.href = 'mailto:faizanahmed.dev@gmail.com'; } },
   ];
 
   // Search items across skills & projects & services
   const searchResults = query.trim() === '' ? [] : [
-    ...projectsData.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.category.toLowerCase().includes(query.toLowerCase())).map(p => ({
+    ...showcaseProjects.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.overview.toLowerCase().includes(query.toLowerCase())).map(p => ({
       title: `Project: ${p.title}`,
-      subtitle: p.shortDescription,
+      subtitle: p.overview,
       action: () => { onClose(); window.location.hash = '#projects'; }
     })),
-    ...servicesData.filter(s => s.title.toLowerCase().includes(query.toLowerCase()) || s.description.toLowerCase().includes(query.toLowerCase())).map(s => ({
-      title: `Service: ${s.title}`,
-      subtitle: s.description,
+    ...servicesOffered.filter(s => s.toLowerCase().includes(query.toLowerCase())).map(s => ({
+      title: `Service: ${s}`,
+      subtitle: `Freelance & Engineering Service: ${s}`,
       action: () => { onClose(); window.location.hash = '#services'; }
     })),
   ];

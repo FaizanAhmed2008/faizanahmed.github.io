@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, FileText, CheckCircle2, ShieldCheck, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
-import { personalInfo, experienceData, skillCategories } from '../data/portfolioData';
+import { X, Download, FileText, ShieldCheck, Mail, MapPin } from 'lucide-react';
+import { personalInfo, coreExpertise, skillsData } from '../data/portfolioData';
 
 export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -34,7 +34,7 @@ export default function ResumeModal({ isOpen, onClose }) {
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-md sticky top-0 z-20">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-blue-400" />
-              <span className="text-xs font-bold text-white uppercase tracking-wider">Executive Curriculum Vitae</span>
+              <span className="text-xs font-bold text-white uppercase tracking-wider">Executive Resume</span>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -60,8 +60,8 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row justify-between items-start gap-4">
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{personalInfo.name}</h1>
-                <p className="text-sm font-semibold text-blue-400 mt-1">{personalInfo.title}</p>
-                <p className="text-xs text-slate-400 mt-2 max-w-xl">{personalInfo.bio}</p>
+                <p className="text-sm font-semibold text-blue-400 mt-1">{personalInfo.headline}</p>
+                <p className="text-xs text-slate-400 mt-2 max-w-xl">{personalInfo.tagline}</p>
               </div>
 
               <div className="space-y-1 text-xs text-slate-400 shrink-0">
@@ -75,7 +75,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Available for Consulting</span>
+                  <span>Available for Freelance Engagements</span>
                 </div>
               </div>
             </div>
@@ -83,57 +83,32 @@ export default function ResumeModal({ isOpen, onClose }) {
             {/* Core Competencies Matrix */}
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-1.5 mb-3">
-                Core Technical Competencies
+                Technical Skillset Matrix
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {skillCategories.map((cat) => (
-                  <div key={cat.id} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                    <div className="font-bold text-white text-xs mb-1">{cat.name}</div>
+                {skillsData.map((cat, idx) => (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                    <div className="font-bold text-white text-xs mb-1">{cat.category}</div>
                     <div className="text-[11px] text-slate-400">
-                      {cat.skills.map((s) => s.name).slice(0, 3).join(', ')}
+                      {cat.items.join(', ')}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Career Timeline */}
+            {/* Core Expertise Areas */}
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-1.5 mb-4">
-                Professional Experience & Consulting History
-              </h2>
-              <div className="space-y-6">
-                {experienceData.map((exp) => (
-                  <div key={exp.id} className="space-y-2">
-                    <div className="flex flex-wrap justify-between items-baseline font-bold text-white text-sm">
-                      <span>{exp.role} — <span className="text-blue-400 font-normal">{exp.company}</span></span>
-                      <span className="text-xs font-mono text-slate-400">{exp.period}</span>
-                    </div>
-                    <p className="text-xs text-slate-300">{exp.description}</p>
-                    <ul className="list-disc list-inside space-y-1 text-xs text-slate-400 pl-1">
-                      {exp.highlights.map((h, i) => (
-                        <li key={i}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Education & Credentials */}
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-1.5 mb-3">
-                Accreditations & Certifications
+                Core Specializations
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                  <div className="font-bold text-white">AWS Certified Solutions Architect</div>
-                  <div className="text-slate-400">Amazon Web Services • Enterprise Cloud Design</div>
-                </div>
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                  <div className="font-bold text-white">Red Hat Certified Administrator (RHCSA)</div>
-                  <div className="text-slate-400">Red Hat • Linux Systems & Security</div>
-                </div>
+                {coreExpertise.map((item, idx) => (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                    <div className="font-bold text-white">{item.title}</div>
+                    <div className="text-slate-400 mt-0.5">{item.description}</div>
+                  </div>
+                ))}
               </div>
             </div>
 

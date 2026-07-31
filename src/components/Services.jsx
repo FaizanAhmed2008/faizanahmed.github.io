@@ -8,23 +8,15 @@ import {
   ShieldAlert, 
   Zap, 
   Network, 
-  Code2, 
   CheckCircle2, 
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Lock,
+  Layers,
+  Activity,
+  Terminal
 } from 'lucide-react';
-import { servicesData } from '../data/portfolioData';
-
-const iconMap = {
-  Server: Server,
-  Cloud: Cloud,
-  Box: Box,
-  Globe: Globe,
-  ShieldAlert: ShieldAlert,
-  Zap: Zap,
-  Network: Network,
-  Code2: Code2
-};
+import { servicesOffered } from '../data/portfolioData';
 
 export default function Services({ onSelectService }) {
   return (
@@ -38,76 +30,47 @@ export default function Services({ onSelectService }) {
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-            Freelance & Consulting Services
+            Freelance & Engineering Services
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            What You Can Hire Me For
+            Services Offered
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-2xl">
-            Specialized technical offerings tailored to help your engineering team scale safely, reduce infrastructure spend, and eliminate downtime.
+            Specialized Linux, DevOps, Cloud Infrastructure, and Security services for businesses seeking reliable, automated, and scalable deployments.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {servicesData.map((service, idx) => {
-            const Icon = iconMap[service.icon] || Server;
-            return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Top Bar: Icon & Category */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all">
-                      <Icon className="w-5 h-5 text-blue-400 group-hover:text-white transition-colors" />
-                    </div>
-                    <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-white/5">
-                      {service.category}
-                    </span>
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3 className="text-base font-bold text-white tracking-tight mb-2 group-hover:text-blue-400 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                    {service.description}
-                  </p>
-
-                  {/* Key Deliverables List */}
-                  <div className="space-y-1.5 pt-3 border-t border-white/5 mb-4">
-                    <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                      Key Deliverables:
-                    </div>
-                    {service.deliverables.map((item, dIdx) => (
-                      <div key={dIdx} className="flex items-start gap-1.5 text-[11px] text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{item}</span>
-                      </div>
-                    ))}
-                  </div>
+        {/* Services Grid (22 items) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {servicesOffered.map((serviceTitle, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: idx * 0.02 }}
+              className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border border-white/10 group"
+            >
+              <div className="space-y-3">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                  <CheckCircle2 className="w-4 h-4" />
                 </div>
+                <h3 className="text-sm font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
+                  {serviceTitle}
+                </h3>
+              </div>
 
-                {/* Footer Action */}
-                <div className="pt-4 border-t border-white/5 mt-2">
-                  <button
-                    onClick={() => onSelectService(service.title)}
-                    className="w-full py-2 rounded-xl bg-slate-900 hover:bg-blue-600 border border-white/10 text-slate-200 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 group/btn"
-                  >
-                    <span>Inquire for Service</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                  </button>
-                </div>
-
-              </motion.div>
-            );
-          })}
+              <div className="pt-3 mt-3 border-t border-white/5">
+                <button
+                  onClick={() => onSelectService(serviceTitle)}
+                  className="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white text-[11px] font-semibold transition-all flex items-center justify-center gap-1 group/btn"
+                >
+                  <span>Inquire</span>
+                  <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+                </button>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
       </div>

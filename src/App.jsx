@@ -9,6 +9,7 @@ import ProjectModal from './components/ProjectModal';
 import Services from './components/Services';
 import Achievements from './components/Achievements';
 import Hobbies from './components/Hobbies';
+import WhyWorkWithMe from './components/WhyWorkWithMe';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import HireModal from './components/HireModal';
@@ -30,54 +31,57 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#09090B] text-[#F9FAFB] font-sans selection:bg-blue-600 selection:text-white">
       
-      {/* Glass Sticky Navbar */}
+      {/* Navbar */}
       <Navbar 
         onOpenHireModal={() => handleOpenHireModal()} 
         onOpenCmdPalette={() => setIsCmdPaletteOpen(true)}
       />
 
-      {/* 1. Hero Section */}
+      {/* Hero Section */}
       <Hero 
         onOpenHireModal={() => handleOpenHireModal()}
         onOpenResumeModal={() => setIsResumeModalOpen(true)}
       />
 
-      {/* 2. About Me */}
+      {/* About Me */}
       <About />
 
-      {/* 3. Skills */}
-      <Skills />
-
-      {/* 4. Experience */}
+      {/* Core Expertise (in Experience) */}
       <Experience />
 
-      {/* 5. Featured Projects */}
+      {/* Skills Matrix & Tech Stack Grid */}
+      <Skills />
+
+      {/* Showcase Projects */}
       <Projects 
         onSelectProject={(project) => setSelectedProject(project)}
       />
 
-      {/* 6. Achievements */}
-      <Achievements />
-
-      {/* 7. Services */}
+      {/* Services Offered */}
       <Services 
         onSelectService={(serviceTitle) => handleOpenHireModal(serviceTitle)}
       />
 
-      {/* 8. Hobbies & Interests */}
+      {/* Technical Growth Achievements */}
+      <Achievements />
+
+      {/* Why Work With Me */}
+      <WhyWorkWithMe />
+
+      {/* Hobbies & Interests */}
       <Hobbies />
 
-      {/* 9. Contact */}
+      {/* Contact Section */}
       <Contact 
         onOpenHireModal={() => handleOpenHireModal()}
       />
 
-      {/* 10. Footer */}
+      {/* Footer */}
       <Footer 
         onOpenHireModal={() => handleOpenHireModal()}
       />
 
-      {/* Modals */}
+      {/* Modals & Overlays */}
       <ProjectModal 
         project={selectedProject} 
         onClose={() => setSelectedProject(null)} 
