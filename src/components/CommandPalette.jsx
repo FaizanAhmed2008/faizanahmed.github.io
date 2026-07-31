@@ -9,7 +9,7 @@ import {
   FolderGit2, 
   Server
 } from 'lucide-react';
-import { showcaseProjects, servicesOffered, skillsData } from '../data/portfolioData';
+import { realHandsOnProjects, servicesOffered } from '../data/portfolioData';
 
 export default function CommandPalette({ isOpen, onClose, onOpenHireModal, onOpenResumeModal }) {
   const [query, setQuery] = useState('');
@@ -33,16 +33,16 @@ export default function CommandPalette({ isOpen, onClose, onOpenHireModal, onOpe
   const quickActions = [
     { title: 'Hire Faizan (Scope Project)', icon: Sparkles, action: () => { onClose(); onOpenHireModal(); } },
     { title: 'View / Download Executive Resume', icon: FileText, action: () => { onClose(); onOpenResumeModal(); } },
-    { title: 'Jump to Showcase Projects', icon: FolderGit2, action: () => { onClose(); window.location.hash = '#projects'; } },
+    { title: 'Jump to Hands-On Projects', icon: FolderGit2, action: () => { onClose(); window.location.hash = '#projects'; } },
     { title: 'Jump to Engineering Services', icon: Server, action: () => { onClose(); window.location.hash = '#services'; } },
-    { title: 'Direct Email Inquiry', icon: Mail, action: () => { onClose(); window.location.href = 'mailto:faizanahmed.dev@gmail.com'; } },
+    { title: 'Direct Email Inquiry', icon: Mail, action: () => { onClose(); window.location.href = 'mailto:forfaizanahmed@gmail.com'; } },
   ];
 
   // Search items across skills & projects & services
   const searchResults = query.trim() === '' ? [] : [
-    ...showcaseProjects.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.overview.toLowerCase().includes(query.toLowerCase())).map(p => ({
+    ...realHandsOnProjects.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.description.toLowerCase().includes(query.toLowerCase())).map(p => ({
       title: `Project: ${p.title}`,
-      subtitle: p.overview,
+      subtitle: p.description,
       action: () => { onClose(); window.location.hash = '#projects'; }
     })),
     ...servicesOffered.filter(s => s.toLowerCase().includes(query.toLowerCase())).map(s => ({

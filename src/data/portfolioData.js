@@ -7,9 +7,9 @@ export const personalInfo = {
   location: "Remote / Available Worldwide",
   availability: "Available for Freelance & Projects",
   status: "Open for Opportunities",
-  email: "faizanahmed.dev@gmail.com",
-  github: "https://github.com/faizanahmed",
-  linkedin: "https://linkedin.com/in/faizanahmed",
+  email: "forfaizanahmed@gmail.com",
+  github: "https://github.com/FaizanAhmed2008",
+  linkedin: "https://www.linkedin.com/in/faizan-ahmed-1b588331b/",
   wobbuffetImgPath: "/assets/images/wobbuffet.png"
 };
 
@@ -114,81 +114,162 @@ export const skillsData = [
   }
 ];
 
-export const showcaseProjects = [
+export const realHandsOnProjects = [
   {
-    id: "proj-1",
-    title: "Production Ready 3-Tier Application Deployment on Kubernetes",
-    overview: "A highly resilient 3-tier microservice architecture deployed on a Kubernetes cluster with automated zero-downtime rolling updates.",
-    problem: "Applications required high availability, load balancing, persistent data storage, and zero-downtime deployments during updates.",
-    solution: "Designed a production-ready Kubernetes setup utilizing Ingress Nginx for routing, PVCs for data persistence, readiness/liveness probes for health checks, and automated rolling rollouts.",
-    techStack: ["Docker", "Kubernetes", "Ingress", "Nginx", "Persistent Volumes", "Load Balancer", "Rolling Updates", "Zero Downtime Deployment", "Health Checks", "Monitoring"],
-    keyFeatures: [
-      "Zero-downtime rolling updates & automated rollbacks",
-      "Nginx Ingress controller with Load Balancer integration",
-      "Persistent Volume Claims (PVC) for database storage",
-      "Configured Liveness & Readiness health probes",
-      "Integrated metrics monitoring and logging"
-    ]
+    id: "hands-on-1",
+    title: "Linux Home Server",
+    category: "Self Hosted Infrastructure",
+    description: "Built and maintained a personal Linux home server to learn real-world system administration, networking and self-hosting.",
+    challenge: "Learn Linux administration by managing services on a dedicated server while ensuring secure remote access and reliable uptime.",
+    whatIBuilt: [
+      "Configured remote SSH access securely.",
+      "Hosted multiple self-hosted services.",
+      "Managed Docker containers.",
+      "Configured users and permissions.",
+      "Learned networking and server troubleshooting.",
+      "Performed system maintenance and updates.",
+      "Practiced backup strategies.",
+      "Managed storage and service availability."
+    ],
+    technologies: ["Linux", "Ubuntu", "Docker", "SSH", "Networking", "System Administration", "Git", "GitHub"],
+    keyLearnings: [
+      "Linux administration",
+      "Remote server management",
+      "Self-hosting",
+      "Networking",
+      "Docker management"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: ""
   },
   {
-    id: "proj-2",
-    title: "Secure AWS Infrastructure Setup",
-    overview: "Production cloud environment built on Amazon Web Services adhering to AWS Well-Architected security standards.",
-    problem: "Cloud resources were vulnerable to open port scans, lacked centralized IAM policy controls, and missed automated cloud backups.",
-    solution: "Provisioned an isolated VPC with private/public subnets, strict Security Groups, IAM least-privilege policies, Route53 DNS management, SSH hardening, and CloudWatch automated alerts.",
-    techStack: ["EC2", "IAM", "S3", "VPC", "Security Groups", "Route53", "CloudWatch", "SSH Hardening", "Automatic Backup"],
-    keyFeatures: [
-      "VPC network isolation with custom Security Group rules",
-      "IAM Role-based access control (RBAC)",
-      "Automated S3 bucket backups & lifecycle policies",
-      "CloudWatch alarm metrics & resource monitoring",
-      "SSH key authentication & port 22 security hardening"
-    ]
+    id: "hands-on-2",
+    title: "Dockerized Multi-Stack Application Deployment",
+    category: "DevOps",
+    description: "Containerized applications built with multiple technology stacks using Docker and Docker Compose.",
+    challenge: "Create consistent development and deployment environments across different application stacks.",
+    whatIBuilt: [
+      "Containerized Python applications.",
+      "Containerized Spring Boot applications.",
+      "Containerized Node.js applications.",
+      "Wrote Dockerfiles for each project.",
+      "Managed multi-container applications using Docker Compose.",
+      "Configured networking between containers.",
+      "Managed environment variables.",
+      "Learned image optimization and container lifecycle."
+    ],
+    technologies: ["Docker", "Docker Compose", "Python", "Spring Boot", "Node.js", "Linux", "Nginx"],
+    keyLearnings: [
+      "Containerization",
+      "Docker networking",
+      "Compose orchestration",
+      "Multi-service deployments"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: ""
   },
   {
-    id: "proj-3",
-    title: "Dockerized Application Deployment Platform",
-    overview: "Containerized application runtime stack managed via Docker Compose with automated SSL termination and reverse proxy routing.",
-    problem: "Inconsistent developer environments, complex manual dependency setups, and unencrypted HTTP production web traffic.",
-    solution: "Architected multi-stage Docker builds, orchestrating multi-container web & database services behind an Nginx reverse proxy with automated Let's Encrypt SSL/HTTPS certificates.",
-    techStack: ["Docker", "Docker Compose", "Reverse Proxy", "SSL", "HTTPS", "Automatic Deployment", "Environment Variables"],
-    keyFeatures: [
-      "Lightweight multi-stage Docker builds",
-      "Docker Compose environment variable isolation",
-      "Nginx Reverse Proxy with automatic HTTPS redirect",
-      "Automated SSL/TLS certificate provisioning",
-      "One-command deployment and service restart policies"
-    ]
+    id: "hands-on-3",
+    title: "AWS Cloud Infrastructure Setup",
+    category: "Cloud Engineering",
+    description: "Configured cloud infrastructure on AWS while learning cloud architecture and security best practices.",
+    challenge: "Deploy and secure cloud resources following AWS best practices.",
+    whatIBuilt: [
+      "Configured EC2 instances.",
+      "Worked with IAM users, roles and permissions.",
+      "Configured S3 buckets.",
+      "Installed Apache web server.",
+      "Managed SSH access.",
+      "Configured Security Groups.",
+      "Connected domains where required.",
+      "Learned AWS networking fundamentals."
+    ],
+    technologies: ["AWS", "EC2", "IAM", "S3", "Apache", "Linux", "SSH", "Security Groups"],
+    keyLearnings: [
+      "Cloud infrastructure",
+      "AWS security",
+      "Linux deployment",
+      "IAM permissions"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: ""
   },
   {
-    id: "proj-4",
-    title: "Linux Server Hardening & Defense Baseline",
-    overview: "Comprehensive security baseline implementation for Ubuntu & Debian Linux server environments.",
-    problem: "Exposed Linux servers vulnerable to brute-force SSH attacks, unpatched kernel packages, and open unmonitored ports.",
-    solution: "Hardened Linux OS by configuring SSH key-only access, UFW firewall filters, Fail2Ban brute-force intrusion prevention, strict user sudo privileges, and automated security patch cron tasks.",
-    techStack: ["Linux", "SSH Security", "Firewall", "UFW", "User Management", "Monitoring", "Fail2Ban", "System Updates"],
-    keyFeatures: [
-      "SSH password authentication disabled & key enforcement",
-      "UFW restrictive firewall rules (ports 80, 443, custom SSH)",
-      "Fail2Ban automated IP banning for failed auth attempts",
-      "Privilege escalation control & sudoer access audit",
-      "Automated security updates & system log monitoring"
-    ]
+    id: "hands-on-4",
+    title: "Kubernetes 3-Tier Application Deployment",
+    category: "Kubernetes",
+    description: "Built a Kubernetes learning project by deploying a three-tier application architecture.",
+    challenge: "Understand Kubernetes architecture and application orchestration.",
+    whatIBuilt: [
+      "Deployed frontend, backend and database components.",
+      "Created Deployments and Services.",
+      "Used Persistent Volumes for database persistence.",
+      "Managed application configuration.",
+      "Learned Kubernetes networking.",
+      "Tested scaling and rolling updates."
+    ],
+    technologies: ["Kubernetes", "Docker", "Persistent Volumes", "Deployments", "Services", "YAML", "Linux"],
+    keyLearnings: [
+      "Container orchestration",
+      "Persistent storage",
+      "Application deployment",
+      "Kubernetes fundamentals"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: ""
   },
   {
-    id: "proj-5",
-    title: "Python Infrastructure Automation Toolkit",
-    overview: "Suite of custom Python & Bash scripts for automated server maintenance, log rotation, and real-time health checks.",
-    problem: "Manual repetitive sysadmin tasks consumed valuable developer time and led to disk space exhaustion from uncleaned logs.",
-    solution: "Built a Python automation suite that executes scheduled database backups, rotates/cleans application logs, monitors CPU/RAM thresholds, and alerts administrators instantly.",
-    techStack: ["Python", "Bash", "Server Automation", "Backup Automation", "Deployment Scripts", "Monitoring Scripts", "Log Cleanup", "Health Checks"],
-    keyFeatures: [
-      "Automated scheduled server & database backup scripts",
-      "System resource threshold alerts (CPU, Memory, Disk)",
-      "Log cleanup & rotation to prevent disk space exhaustion",
-      "One-click zero-downtime deployment execution scripts",
-      "HTTP/HTTPS uptime checking and status notifications"
-    ]
+    id: "hands-on-5",
+    title: "Python & Bash Automation Utilities",
+    category: "Automation",
+    description: "Created utility scripts to automate repetitive Linux administration tasks.",
+    challenge: "Automate repetitive sysadmin tasks and routine maintenance using scripts.",
+    whatIBuilt: [
+      "Backup automation.",
+      "Log cleanup.",
+      "Server maintenance scripts.",
+      "Basic monitoring scripts.",
+      "Utility CLI tools.",
+      "Bash automation."
+    ],
+    technologies: ["Python", "Bash", "Linux", "Cron", "Shell"],
+    keyLearnings: [
+      "Automation",
+      "Linux scripting",
+      "System administration"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: ""
+  },
+  {
+    id: "hands-on-6",
+    title: "API Security Practice Labs",
+    category: "Application Security",
+    description: "Practiced API security by solving PortSwigger Web Security Academy labs and vulnerable API applications such as crAPI.",
+    challenge: "Identify and test for API authentication, authorization, and enumeration vulnerabilities.",
+    whatIBuilt: [
+      "Solved multiple PortSwigger labs.",
+      "Practiced OWASP API Security concepts.",
+      "Tested authentication flaws.",
+      "Tested authorization issues.",
+      "Practiced API enumeration.",
+      "Worked with Burp Suite during testing."
+    ],
+    technologies: ["Burp Suite", "Postman", "OWASP API Security", "PortSwigger Labs", "crAPI", "HTTP", "REST APIs"],
+    keyLearnings: [
+      "API Pentesting",
+      "Web Security",
+      "OWASP",
+      "Burp Suite"
+    ],
+    githubUrl: "https://github.com/FaizanAhmed2008",
+    liveUrl: "",
+    certificateUrl: "https://portswigger.net"
   }
 ];
 
@@ -253,16 +334,13 @@ export const achievementsTrajectory = [
 ];
 
 export const hobbiesList = [
-  "Linux",
+  "Customizing Linux",
   "Self Hosting",
-  "Cyber Security",
-  "Open Source",
-  "Automation",
   "Hardware Troubleshooting",
   "Android Modding",
   "Cooking",
   "Gaming",
-  "Pokémon",
+  "Watching Pokémon",
   "Learning New Technologies"
 ];
 
