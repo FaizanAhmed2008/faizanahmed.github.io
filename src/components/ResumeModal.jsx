@@ -6,9 +6,7 @@ import { personalInfo, coreExpertise, skillsData } from '../data/portfolioData';
 export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
-  const handlePrintDownload = () => {
-    window.print();
-  };
+  const resumePdfPath = "./assets/resume/Faizan_Ahmed_Resume.pdf";
 
   return (
     <AnimatePresence>
@@ -34,16 +32,19 @@ export default function ResumeModal({ isOpen, onClose }) {
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-md sticky top-0 z-20">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-blue-400" />
-              <span className="text-xs font-bold text-white uppercase tracking-wider">Executive Resume</span>
+              <span className="text-xs font-bold text-white uppercase tracking-wider">Executive Resume PDF</span>
             </div>
             <div className="flex items-center gap-3">
-              <button
-                onClick={handlePrintDownload}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-colors"
+              <a
+                href={resumePdfPath}
+                download="Faizan_Ahmed_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Save / Print PDF</span>
-              </button>
+                <span>Download Resume PDF</span>
+              </a>
               <button
                 onClick={onClose}
                 className="p-1.5 rounded-full bg-slate-900 border border-white/10 text-slate-400 hover:text-white"
@@ -85,7 +86,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-1.5 mb-3">
                 Technical Skillset Matrix
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {skillsData.map((cat, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
                     <div className="font-bold text-white text-xs mb-1">{cat.category}</div>

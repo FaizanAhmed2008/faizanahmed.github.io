@@ -14,14 +14,12 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import HireModal from './components/HireModal';
 import ResumeModal from './components/ResumeModal';
-import CommandPalette from './components/CommandPalette';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isHireModalOpen, setIsHireModalOpen] = useState(false);
   const [initialHireService, setInitialHireService] = useState('');
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [isCmdPaletteOpen, setIsCmdPaletteOpen] = useState(false);
 
   const handleOpenHireModal = (serviceTitle = '') => {
     setInitialHireService(serviceTitle);
@@ -29,18 +27,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F9FAFB] font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#09090B] text-[#F9FAFB] font-sans selection:bg-blue-600 selection:text-white overflow-x-hidden">
       
-      {/* Navbar */}
-      <Navbar 
-        onOpenHireModal={() => handleOpenHireModal()} 
-        onOpenCmdPalette={() => setIsCmdPaletteOpen(true)}
-      />
+      {/* Clean Navbar */}
+      <Navbar />
 
       {/* Hero Section */}
       <Hero 
         onOpenHireModal={() => handleOpenHireModal()}
-        onOpenResumeModal={() => setIsResumeModalOpen(true)}
       />
 
       {/* About Me */}
@@ -52,7 +46,7 @@ export default function App() {
       {/* Skills Matrix & Tech Stack Grid */}
       <Skills />
 
-      {/* Showcase Projects */}
+      {/* Real Hands-On Projects */}
       <Projects 
         onSelectProject={(project) => setSelectedProject(project)}
       />
@@ -96,13 +90,6 @@ export default function App() {
       <ResumeModal 
         isOpen={isResumeModalOpen} 
         onClose={() => setIsResumeModalOpen(false)}
-      />
-
-      <CommandPalette 
-        isOpen={isCmdPaletteOpen}
-        onClose={() => setIsCmdPaletteOpen(false)}
-        onOpenHireModal={() => handleOpenHireModal()}
-        onOpenResumeModal={() => setIsResumeModalOpen(true)}
       />
 
     </div>
