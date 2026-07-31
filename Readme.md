@@ -1,1 +1,0 @@
-# acces it " https://faizanahmed2008.github.io/Tech-Portfolio/ "
