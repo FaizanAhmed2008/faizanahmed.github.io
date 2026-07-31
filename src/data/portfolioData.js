@@ -86,7 +86,7 @@ export const coreExpertise = [
 export const skillsData = [
   {
     category: "Operating Systems",
-    items: ["Linux", "Ubuntu", "Debian", "CentOS"]
+    items: ["Linux", "Ubuntu", "Debian", "CentOS", "Arch", "Kali Linux", "Windows"]
   },
   {
     category: "Cloud",
@@ -110,7 +110,7 @@ export const skillsData = [
   },
   {
     category: "Tools",
-    items: ["VS Code", "Neovim", "Git", "GitHub", "GitLab", "Docker Desktop", "Postman"]
+    items: ["VS Code", "Neovim", "Git", "GitHub", "GitLab", "Docker Desktop", "Postman", "BurpSuite", "Nmap", "Nikto", "MetaSploit", "WireShark", "OSINT"]
   }
 ];
 
@@ -273,9 +273,9 @@ export const realHandsOnProjects = [
   }
 ];
 
-// Aliases for compatibility
-export const projectsData = realHandsOnProjects;
+// Compatibility exports
 export const showcaseProjects = realHandsOnProjects;
+export const projectsData = realHandsOnProjects;
 
 export const servicesOffered = [
   "Linux Server Setup",
@@ -305,35 +305,23 @@ export const servicesOffered = [
 export const achievementsTrajectory = [
   {
     title: "Active Technical Event Participant",
+    icon: "Award",
     description: "Engaging in tech workshops, hackathons, and Linux user group community meetups."
   },
   {
-    title: "Continuous DevOps & Cloud Learning",
-    description: "Deep-diving daily into cloud-native architectures, container networking, and IaC tools."
+    title: "Continuous DevSecOps & Cloud-Security Learning",
+    icon: "Cloud",
+    description: "Constantly Learning about DevSecOps, Cloud-Security, Linux, Docker & Kubernetes & many more."
   },
   {
     title: "Real-World Hands-On Projects",
+    icon: "Terminal",
     description: "Architecting and deploying production-style Kubernetes, AWS, and Docker showcases."
   },
   {
     title: "Maintaining Open Source GitHub Repositories",
+    icon: "GitBranch",
     description: "Publishing clean automation scripts, infrastructure configs, and detailed technical guides."
-  },
-  {
-    title: "Sharing Detailed Learning Notes",
-    description: "Documenting troubleshooting procedures, Linux admin tips, and cloud security cheat sheets."
-  },
-  {
-    title: "Daily Linux System Practice",
-    description: "Managing custom Linux environments, kernel tweaks, shell scripting, and service tuning."
-  },
-  {
-    title: "Kubernetes & Orchestration Exploration",
-    description: "Mastering cluster management, ingress routing, persistent storage, and helm charts."
-  },
-  {
-    title: "Infrastructure Automation Mastery",
-    description: "Automating cloud deployments, server provisioning, and security hardening pipelines."
   }
 ];
 
