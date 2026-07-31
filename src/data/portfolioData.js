@@ -139,7 +139,7 @@ export const realHandsOnProjects = [
       "Networking",
       "Docker management"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "",
     liveUrl: "",
     certificateUrl: ""
   },
@@ -166,7 +166,7 @@ export const realHandsOnProjects = [
       "Compose orchestration",
       "Multi-service deployments"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "https://github.com/FaizanAhmed2008/Docker-Containerization",
     liveUrl: "",
     certificateUrl: ""
   },
@@ -193,7 +193,7 @@ export const realHandsOnProjects = [
       "Linux deployment",
       "IAM permissions"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "",
     liveUrl: "",
     certificateUrl: ""
   },
@@ -218,7 +218,7 @@ export const realHandsOnProjects = [
       "Application deployment",
       "Kubernetes fundamentals"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "https://github.com/FaizanAhmed2008/Email-to-DB-K8S-Project",
     liveUrl: "",
     certificateUrl: ""
   },
@@ -242,7 +242,7 @@ export const realHandsOnProjects = [
       "Linux scripting",
       "System administration"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "",
     liveUrl: "",
     certificateUrl: ""
   },
@@ -267,11 +267,15 @@ export const realHandsOnProjects = [
       "OWASP",
       "Burp Suite"
     ],
-    githubUrl: "https://github.com/FaizanAhmed2008",
+    githubUrl: "",
     liveUrl: "",
-    certificateUrl: "https://portswigger.net"
+    certificateUrl: "./assets/certificates/APIsecCourseCertificateFinal.pdf"
   }
 ];
+
+// Aliases for compatibility
+export const projectsData = realHandsOnProjects;
+export const showcaseProjects = realHandsOnProjects;
 
 export const servicesOffered = [
   "Linux Server Setup",

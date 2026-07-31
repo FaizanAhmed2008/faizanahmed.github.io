@@ -49,7 +49,7 @@ export default function Projects({ onSelectProject }) {
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
             Hands-On Projects
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#F9FAFB] tracking-tight">
             Practical Engineering Projects
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-2xl">
@@ -79,6 +79,10 @@ export default function Projects({ onSelectProject }) {
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
               const Icon = projectIconMap[project.id] || Server;
+              const hasGithub = project.githubUrl && project.githubUrl.trim() !== '';
+              const hasLive = project.liveUrl && project.liveUrl.trim() !== '';
+              const hasCert = project.certificateUrl && project.certificateUrl.trim() !== '';
+
               return (
                 <motion.div
                   key={project.id}
@@ -101,7 +105,7 @@ export default function Projects({ onSelectProject }) {
                           <span className="text-[11px] font-mono text-blue-400 uppercase tracking-wider">{project.category}</span>
                           <h3 
                             onClick={() => onSelectProject(project)}
-                            className="text-xl font-bold text-white tracking-tight cursor-pointer hover:text-blue-400 transition-colors mt-0.5"
+                            className="text-xl font-bold text-[#F9FAFB] tracking-tight cursor-pointer hover:text-blue-400 transition-colors mt-0.5"
                           >
                             {project.title}
                           </h3>
@@ -190,13 +194,13 @@ export default function Projects({ onSelectProject }) {
                       onClick={() => onSelectProject(project)}
                       className="text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 group/btn"
                     >
-                      <span>View Full Project Breakdown</span>
+                      <span>View Project Details</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
 
                     <div className="flex items-center gap-2">
-                      {/* GitHub Repository Button */}
-                      {project.githubUrl && (
+                      {/* GitHub Repository Button (Hides automatically if URL is empty) */}
+                      {hasGithub && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
@@ -208,8 +212,8 @@ export default function Projects({ onSelectProject }) {
                         </a>
                       )}
 
-                      {/* Live Demo Button (Hide automatically if empty) */}
-                      {project.liveUrl && project.liveUrl.trim() !== '' && (
+                      {/* Live Demo Button (Hides automatically if URL is empty) */}
+                      {hasLive && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
@@ -221,8 +225,8 @@ export default function Projects({ onSelectProject }) {
                         </a>
                       )}
 
-                      {/* Certificate Button (Hide automatically if empty) */}
-                      {project.certificateUrl && project.certificateUrl.trim() !== '' && (
+                      {/* Certificate Button (Hides automatically if URL is empty) */}
+                      {hasCert && (
                         <a
                           href={project.certificateUrl}
                           target="_blank"

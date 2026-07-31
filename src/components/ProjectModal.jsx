@@ -5,6 +5,10 @@ import { X, CheckCircle2, AlertCircle, BookOpen, Github, ExternalLink, Award } f
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
+  const hasGithub = project.githubUrl && project.githubUrl.trim() !== '';
+  const hasLive = project.liveUrl && project.liveUrl.trim() !== '';
+  const hasCert = project.certificateUrl && project.certificateUrl.trim() !== '';
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
@@ -128,7 +132,7 @@ export default function ProjectModal({ project, onClose }) {
               Close
             </button>
             <div className="flex items-center gap-3">
-              {project.githubUrl && (
+              {hasGithub && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
@@ -140,7 +144,7 @@ export default function ProjectModal({ project, onClose }) {
                 </a>
               )}
 
-              {project.liveUrl && project.liveUrl.trim() !== '' && (
+              {hasLive && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -152,7 +156,7 @@ export default function ProjectModal({ project, onClose }) {
                 </a>
               )}
 
-              {project.certificateUrl && project.certificateUrl.trim() !== '' && (
+              {hasCert && (
                 <a
                   href={project.certificateUrl}
                   target="_blank"
