@@ -7,17 +7,13 @@ import {
   ShieldCheck, 
   Server, 
   Cloud, 
-  CheckCircle2,
-  ChevronDown,
-  Terminal,
-  Cpu,
-  Layers,
-  Lock,
-  Box,
-  Zap,
-  RefreshCw
+  Layers, 
+  Box, 
+  Zap, 
+  RefreshCw 
 } from 'lucide-react';
 import { personalInfo, trustCards } from '../data/portfolioData';
+import wobbuffetImg from '../assets/images/wobbuffet.png';
 
 const trustIconMap = {
   "Linux Focused": Server,
@@ -36,7 +32,7 @@ export default function Hero({ onOpenHireModal, onOpenResumeModal }) {
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-center pt-32 pb-20 overflow-hidden">
       
-      {/* Subtle Ambient Glow Highlights */}
+      {/* Ambient Glow Highlights */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-blue-600/10 via-indigo-600/10 to-transparent blur-[120px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-500/5 blur-[100px] rounded-full pointer-events-none -z-10" />
 
@@ -126,32 +122,28 @@ export default function Hero({ onOpenHireModal, onOpenResumeModal }) {
                 <div className="w-full flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div>
-                    <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">DevOps & Cloud Engineer</span>
+                    <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Linux & DevOps Engineer</span>
                   </div>
                   <span className="text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                     Active & Available
                   </span>
                 </div>
 
-                {/* Image Component with /assets/images/wobbuffet.png placeholder */}
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-900/80 border border-white/10 flex items-center justify-center p-4 group">
+                {/* Wobbuffet Image Component */}
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-900/60 border border-white/10 flex items-center justify-center p-4 group">
                   {!imgError ? (
                     <img 
-                      src={personalInfo.wobbuffetImgPath} 
+                      src={wobbuffetImg} 
                       alt="Wobbuffet"
                       onError={() => setImgError(true)}
-                      className="w-full h-full object-contain filter drop-shadow-[0_10px_20px_rgba(59,130,246,0.3)] group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain filter drop-shadow-[0_10px_25px_rgba(59,130,246,0.35)] group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    /* Elegant Fallback Display if user hasn't copied the png file yet */
                     <div className="flex flex-col items-center justify-center text-center p-6 space-y-3">
                       <div className="w-20 h-20 rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400">
                         <Server className="w-10 h-10" />
                       </div>
-                      <div className="text-xs font-mono text-slate-300">/assets/images/wobbuffet.png</div>
-                      <div className="text-[11px] text-slate-400 max-w-xs">
-                        Placeholder ready for <code className="text-blue-300">wobbuffet.png</code> image file.
-                      </div>
+                      <div className="text-xs font-mono text-slate-300">Wobbuffet.png</div>
                     </div>
                   )}
                 </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Command, Menu, X, ArrowUpRight, Shield, Sparkles } from 'lucide-react';
+import { Command, Menu, X, Sparkles, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Navbar({ onOpenHireModal, onOpenCmdPalette }) {
@@ -10,11 +10,12 @@ export default function Navbar({ onOpenHireModal, onOpenCmdPalette }) {
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Expertise', href: '#experience' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Services', href: '#services' },
-    { name: 'Achievements', href: '#achievements' },
+    { name: 'Growth', href: '#achievements' },
+    { name: 'Why Work With Me', href: '#why-work-with-me' },
     { name: 'Hobbies', href: '#hobbies' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -23,8 +24,7 @@ export default function Navbar({ onOpenHireModal, onOpenCmdPalette }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Section scrollSpy logic
-      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'services', 'achievements', 'hobbies', 'contact'];
+      const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'services', 'achievements', 'why-work-with-me', 'hobbies', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -55,14 +55,12 @@ export default function Navbar({ onOpenHireModal, onOpenCmdPalette }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo / Brand */}
+          {/* Logo / Brand Name (No "F" box logo) */}
           <a 
             href="#hero" 
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2.5 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              FA
-            </div>
+            <Terminal className="w-5 h-5 text-blue-400 group-hover:rotate-12 transition-transform" />
             <div className="flex flex-col">
               <span className="font-bold text-base text-white tracking-tight group-hover:text-blue-400 transition-colors">
                 {personalInfo.name}
@@ -82,7 +80,7 @@ export default function Navbar({ onOpenHireModal, onOpenCmdPalette }) {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all relative ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all relative ${
                     isSelected 
                       ? 'text-white font-semibold' 
                       : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'

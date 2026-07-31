@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer({ onOpenHireModal }) {
@@ -15,20 +15,18 @@ export default function Footer({ onOpenHireModal }) {
           
           {/* Brand Info (5 cols) */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">
-                FA
-              </div>
+            <div className="flex items-center gap-2.5">
+              <Terminal className="w-5 h-5 text-blue-400" />
               <span className="font-bold text-lg text-white tracking-tight">
                 {personalInfo.name}
               </span>
             </div>
             <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
-              Senior Full-Stack & DevOps Consultant. Partnering with high-growth engineering teams to build resilient cloud infrastructure and high-throughput software.
+              {personalInfo.headline}. {personalInfo.tagline}
             </p>
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 w-fit">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Available for Q3/Q4 Consulting Engagements</span>
+              <span>Available for Freelance & Projects</span>
             </div>
           </div>
 
@@ -38,9 +36,9 @@ export default function Footer({ onOpenHireModal }) {
               <div className="font-bold text-white uppercase tracking-wider mb-3">Navigation</div>
               <ul className="space-y-2">
                 <li><a href="#about" className="hover:text-white transition-colors">About Me</a></li>
+                <li><a href="#experience" className="hover:text-white transition-colors">Core Expertise</a></li>
                 <li><a href="#skills" className="hover:text-white transition-colors">Skills Matrix</a></li>
-                <li><a href="#experience" className="hover:text-white transition-colors">Career Timeline</a></li>
-                <li><a href="#projects" className="hover:text-white transition-colors">Case Studies</a></li>
+                <li><a href="#projects" className="hover:text-white transition-colors">Showcase Projects</a></li>
               </ul>
             </div>
 
@@ -48,9 +46,9 @@ export default function Footer({ onOpenHireModal }) {
               <div className="font-bold text-white uppercase tracking-wider mb-3">Services</div>
               <ul className="space-y-2">
                 <li><a href="#services" className="hover:text-white transition-colors">Linux Hardening</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">AWS Infrastructure</a></li>
+                <li><a href="#services" className="hover:text-white transition-colors">AWS Deployment</a></li>
                 <li><a href="#services" className="hover:text-white transition-colors">Docker Setup</a></li>
-                <li><a href="#services" className="hover:text-white transition-colors">Security Audits</a></li>
+                <li><a href="#services" className="hover:text-white transition-colors">Kubernetes</a></li>
               </ul>
             </div>
           </div>
@@ -90,7 +88,7 @@ export default function Footer({ onOpenHireModal }) {
               onClick={onOpenHireModal}
               className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-md shadow-blue-500/20 transition-all text-xs"
             >
-              Scope a Project
+              Hire Me
             </button>
           </div>
 
