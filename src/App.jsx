@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
+import SectionNav from './components/SectionNav';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
@@ -31,6 +32,9 @@ export default function App() {
       
       {/* Clean Navbar */}
       <Navbar />
+
+      {/* Floating section navigator (desktop) */}
+      <SectionNav />
 
       {/* Hero Section */}
       <Hero 
