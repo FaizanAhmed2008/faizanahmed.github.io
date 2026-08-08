@@ -30,7 +30,7 @@ export default function Services({ onSelectService }) {
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-            Freelance & Engineering Services
+            Open to Network
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Services Offered
