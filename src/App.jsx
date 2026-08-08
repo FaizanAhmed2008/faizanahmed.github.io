@@ -7,7 +7,6 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import ProjectModal from './components/ProjectModal';
-import Services from './components/Services';
 import Achievements from './components/Achievements';
 import Hobbies from './components/Hobbies';
 import WhyWorkWithMe from './components/WhyWorkWithMe';
@@ -55,10 +54,6 @@ export default function App() {
         onSelectProject={(project) => setSelectedProject(project)}
       />
 
-      {/* Services Offered */}
-      <Services 
-        onSelectService={(serviceTitle) => handleOpenHireModal(serviceTitle)}
-      />
 
       {/* Technical Growth Achievements */}
       <Achievements />
