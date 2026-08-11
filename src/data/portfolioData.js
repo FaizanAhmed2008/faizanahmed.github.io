@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: "Faizan Ahmed",
+  name: "Faizan Shaikh",
   headline: "Linux • DevOps • Cloud • Security Engineer",
   tagline: "Helping businesses deploy, secure and scale reliable cloud infrastructure with modern DevOps practices.",
   bio: "Computer Science student & Cyber Security enthusiast passionate about Linux, DevOps, and Cloud Engineering. I enjoy building secure infrastructure, deployment pipelines, and continuously learning by building real-world projects.",
