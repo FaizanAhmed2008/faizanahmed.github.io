@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Faizan Ahmed",
   headline: "Linux • DevOps • Cloud • Security Engineer",
-  tagline: "Helping businesses deploy, secure and scale reliable cloud infrastructure with modern DevOps practices.",
+  tagline: "deploy, secure and scale reliable cloud infrastructure with modern DevOps practices.",
   bio: "Computer Science student & Cyber Security enthusiast passionate about Linux, DevOps, and Cloud Engineering. I enjoy building secure infrastructure, deployment pipelines, and continuously learning by building real-world projects.",
   freelancePitch: "Open to working on Cloud, DevOps, Linux Administration, Deployment and Security related freelance projects.",
   location: "Remote / Available Worldwide",
